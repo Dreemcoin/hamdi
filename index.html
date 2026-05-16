@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>دعوة زفاف آل عبد الرحمن ادريس احمد & آل حمدتو عبد الفراج خير الله | دعوة زواج</title>
+  <!-- مكتبات خارجية: Font Awesome، خط Tajawal، Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    /* ========== CSS الموحد ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(145deg, #fff5f0 0%, #fee9e6 100%);
+      color: #4e2e2a;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* خلفية قلوب متحركة */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 120, 140, 0.4);
+      font-size: 1.2rem;
+      animation: floatHeart 9s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) scale(0.4); opacity: 0.5; }
+      100% { transform: translateY(-15vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .invitation-card {
+      background: rgba(255, 248, 245, 0.96);
+      backdrop-filter: blur(5px);
+      border-radius: 70px 70px 70px 40px;
+      box-shadow: 0 25px 45px rgba(200, 80, 70, 0.2);
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid #ffcdbb;
+    }
+
+    .header-hearts {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      font-size: 2.2rem;
+      color: #e2725b;
+      margin-bottom: 1rem;
+      animation: gentlePulse 1.6s infinite;
+    }
+
+    @keyframes gentlePulse {
+      0% { transform: scale(1); opacity: 0.7; text-shadow: 0 0 0px #ffb7a3; }
+      100% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 5px #ffaa92; }
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #b9513a, #e6856b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0;
+    }
+
+    /* ===== تصميم القلب الأحمر الذي ينقر ليظهر/يخفي التفاصيل ===== */
+    .heart-details-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem auto;
+      cursor: pointer;
+    }
+    .clickable-heart {
+      background: #e24b3a;
+      width: 110px;
+      height: 110px;
+      position: relative;
+      transform: rotate(0deg);
+      transition: all 0.2s ease;
+      animation: heartBeat 1.4s infinite;
+      box-shadow: 0 12px 25px rgba(200, 50, 30, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* شكل القلب باستخدام before/after */
+    .clickable-heart:before,
+    .clickable-heart:after {
+      content: "";
+      position: absolute;
+      width: 55px;
+      height: 88px;
+      background: #e24b3a;
+      border-radius: 50px 50px 0 0;
+      top: 0;
+    }
+    .clickable-heart:before {
+      left: 55px;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+    .clickable-heart:after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+    /* النص داخل القلب */
+    .heart-icon-text {
+      position: relative;
+      z-index: 10;
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .heart-icon-text i {
+      font-size: 2rem;
+      color: #fff9e0;
+    }
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    /* محتوى التفاصيل المخفي الذي يظهر عند النقر */
+    .details-content {
+      background: #fff2ef;
+      border-radius: 55px;
+      margin-top: 0px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 2px solid #ffcdbc;
+      display: none;
+    }
+    .details-content.show-details {
+      display: block;
+      animation: fadeSlideUp 0.5s ease;
+    }
+    .details-content p {
+      margin: 10px 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .countdown-mini {
+      background: #ffe3db;
+      border-radius: 50px;
+      padding: 10px 15px;
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .countdown-mini div {
+      background: white;
+      border-radius: 30px;
+      padding: 5px 12px;
+      min-width: 70px;
+    }
+    .countdown-mini span {
+      font-weight: 800;
+      color: #bc543c;
+      font-size: 1.2rem;
+    }
+
+    /* باقي العناصر من التصميم */
+    .couple-names {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 0.8rem auto;
+      background: #fff3ef;
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+    }
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 2rem 0 1.2rem;
+    }
+    .btn-love {
+      background: #e27a60;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 5px 0 #87412f;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-outline-love {
+      background: white;
+      border: 2px solid #e07a60;
+      color: #b34c35;
+      box-shadow: none;
+    }
+    .btn-love:active {
+      transform: translateY(3px);
+    }
+    .extra-section {
+      background: #fff7f3cc;
+      backdrop-filter: blur(8px);
+      border-radius: 55px;
+      margin: 20px 0;
+      padding: 1.7rem;
+      border: 1px solid #ffcdbc;
+      text-align: center;
+    }
+    .hidden-section { display: none; }
+    .visible-section { display: block; animation: fadeSlideUp 0.5s ease; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bank-card {
+      background: white;
+      border-radius: 35px;
+      padding: 15px;
+      margin: 12px auto;
+      max-width: 340px;
+      text-align: right;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      border-right: 5px solid #e27159;
+    }
+    .bank-card p {
+      margin: 5px 0;
+      font-weight: bold;
+    }
+    .bank-card .acc-name {
+      color: #b9513a;
+      font-size: 0.85rem;
+      background: #fff0ea;
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 30px;
+    }
+    .copy-btn {
+      background: #e8ccc2;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 30px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .contact-item {
+      background: white;
+      border-radius: 60px;
+      padding: 10px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #4e2e2a;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #b77c6a;
+    }
+    @media (max-width: 680px) {
+      .btn-love { padding: 8px 18px; font-size: 0.85rem; }
+      .couple-names { font-size: 1.3rem; }
+      h1 { font-size: 2rem; }
+      .clickable-heart { width: 85px; height: 85px; }
+      .clickable-heart:before, .clickable-heart:after { width: 42px; height: 68px; }
+      .heart-icon-text i { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<div class="container">
+  <div class="invitation-card animate__animated animate__fadeInUp">
+    <div class="header-hearts">
+      <i class="fas fa-heart"></i>
+      <i class="fas fa-heartbeat"></i>
+      <i class="fas fa-heart"></i>
+      <i class="fas fa-feather-alt"></i>
+    </div>
+    <h1>🎊 دعوة زفاف 🎊</h1>
+    
+    <!-- القلب القابل للنقر لإظهار تفاصيل الدعوة -->
+    <div class="heart-details-wrapper" id="heartToggleBtn">
+      <div class="clickable-heart">
+        <div class="heart-icon-text">
+          <i class="fas fa-heart"></i>
+          <span>تفاصيل</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم التفاصيل المخفي (التاريخ، المكان، العداد) -->
+    <div id="weddingDetails" class="details-content">
+      <h3 style="color:#b33a28;"><i class="fas fa-envelope-open-text"></i> تفاصيل دعوة حمدي عبد الرحمن  & ايمان حمدتو </h3>
+      <p><i class="fas fa-calendar-alt"></i> <strong>التاريخ:</strong> الاحد 31 مايو 2026</p>
+      <p><i class="fas fa-clock"></i> <strong>الزمان:</strong>   الفطور  (10:00 صباحاً)</p>
+      <p><i class="fas fa-map-marker-alt"></i> <strong>المكان:</strong> الجزيرة -  ود مدني - الرياض مربع 1</p>
+      <div class="countdown-mini" id="miniTimer">
+        <div><span id="miniDays">00</span> يوم</div>
+        <div><span id="miniHours">00</span> ساعة</div>
+        <div><span id="miniMinutes">00</span> دقيقة</div>
+        <div><span id="miniSeconds">00</span> ثانية</div>
+      </div>
+      <small><i class="fas fa-heart"></i> نتشرف بحضوركم</small>
+    </div>
+
+    <div class="couple-names">
+      <i class="fas fa-heart"></i> حمدي عبد الرحمن  & ايمان حمدتو 
+
+    <!-- أزرار تفاعلية -->
+    <div class="action-buttons">
+      <button class="btn-love" id="showSupportBtn"><i class="fas fa-hand-holding-heart"></i> المساهمة والدعم</button>
+      <button class="btn-love btn-outline-love" id="showContactBtn"><i class="fas fa-phone-alt"></i> الاستفسار والتواصل</button>
+      <button class="btn-love btn-outline-love" id="showLocationBtn"><i class="fas fa-location-dot"></i> تفاصيل المكان</button>
+    </div>
+
+    <!-- قسم المساهمة بأسماء الحسابات (محدثة) -->
+    <div id="supportSection" class="extra-section hidden-section">
+      <i class="fas fa-gift" style="font-size: 2rem; color:#e2725b;"></i>
+      <h3 style="margin: 10px 0;">💝 دعمكم ومساهمتكم تُسعد قلوبنا 💝</h3>
+      <div class="bank-card">
+        <p><i class="fas fa-university"></i> <strong>بنكك</strong> : 2974672</p>
+        <p class="acc-name"><i class="fas fa-user"></i> الاسم: حمدي عبد الرحمن ادريس</p>
+        <button class="copy-btn" data-copy="2974672">نسخ الرقم</button>
+      </div>
+      <small>♡ جزاكم الله خيراً، وجودكم أثمن هدية ♡</small>
+    </div>
+
+    <!-- قسم التواصل مع ربط مباشر للمكالمات والواتساب -->
+    <div id="contactSection" class="extra-section hidden-section">
+      <i class="fas fa-headset"></i>
+      <h3>📞 للاستفسار والتواصل المباشر:</h3>
+      <div class="contact-row">
+        <a href="tel:+249906448808" class="contact-item"><i class="fas fa-phone"></i> 0906448808 (اتصال)</a>
+        <a href="https://wa.me/+249906448808" target="_blank" class="contact-item"><i class="fab fa-whatsapp"></i> واتساب: 0906448808</a>
+      </div>
+      <p style="margin-top: 12px;">يمكنكم الاتصال أو مراسلة الواتساب لأي استفسار عن الزفاف أو التوجيهات ✨</p>
+    </div>
+
+    <!-- قسم المكان -->
+    <div id="locationSection" class="extra-section hidden-section">
+      <i class="fas fa-map-pin"></i>
+      <h3>📍 مكان المناسبة: الجزيرة -  ود مدني - الرياض مربع 1</h3>
+      <p>جوار محطة هاني ، نتشرف بي حضوركم.</p>
+      <a href="https://www.google.com/maps?q=ود مدني+الرياض+مربع 1" target="_blank" class="map-link" style="background:#e27a60; padding:8px 18px; border-radius:60px; color:white; text-decoration:none; display:inline-block; margin-top:10px;"><i class="fas fa-directions"></i> افتح الخريطة</a>
+      <div style="margin-top: 15px;">⏰ موعد الفطور : الساعة  10 صباحاً ، ننتظركم بحب.</div>
+    </div>
+
+    <footer>
+      <i class="fas fa-heart"></i> نتشرف بحضوركم وتشاركونا الفرحة والدعوات <i class="fas fa-heart"></i>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // ========== جافا سكريبت موحد ==========
+  // التاريخ المستهدف: 29 مايو 2026 - 5:00 صباحاً
+  const weddingDate = new Date(2026, 4, 31, 5, 0, 0);
+
+  // تحديث العداد الموجود داخل تفاصيل القلب
+  function updateCounters() {
+    const now = new Date().getTime();
+    const distance = weddingDate.getTime() - now;
+    let days = 0, hours = 0, minutes = 0, seconds = 0;
+    if (distance > 0) {
+      days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      hours = Math.floor((distance % (86400000)) / (1000 * 60 * 60));
+      minutes = Math.floor((distance % (3600000)) / (1000 * 60));
+      seconds = Math.floor((distance % (60000)) / 1000);
+    }
+    const miniDays = document.getElementById('miniDays');
+    const miniHours = document.getElementById('miniHours');
+    const miniMinutes = document.getElementById('miniMinutes');
+    const miniSeconds = document.getElementById('miniSeconds');
+    if (miniDays) miniDays.innerText = days < 10 ? '0' + days : days;
+    if (miniHours) miniHours.innerText = hours < 10 ? '0' + hours : hours;
+    if (miniMinutes) miniMinutes.innerText = minutes < 10 ? '0' + minutes : minutes;
+    if (miniSeconds) miniSeconds.innerText = seconds < 10 ? '0' + seconds : seconds;
+  }
+  setInterval(updateCounters, 1000);
+  updateCounters();
+
+  // توليد قلوب عائمة خلفية
+  const heartsContainer = document.getElementById('heartsContainer');
+  function createFloatingHeart() {
+    const heart = document.createElement('i');
+    heart.classList.add('fas', 'fa-heart', 'heart');
+    const size = Math.random() * 22 + 12;
+    heart.style.fontSize = size + 'px';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = Math.random() * 6 + 6 + 's';
+    heart.style.opacity = Math.random() * 0.5 + 0.25;
+    heart.style.color = `rgba(235, 110, 85, ${Math.random() * 0.5 + 0.2})`;
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createFloatingHeart, 700);
+  for(let i=0;i<15;i++) setTimeout(createFloatingHeart, i*200);
+
+  // ===== التحكم في ظهور تفاصيل الدعوة عند النقر على القلب =====
+  const heartToggle = document.getElementById('heartToggleBtn');
+  const detailsDiv = document.getElementById('weddingDetails');
+  let detailsVisible = false;
+
+  heartToggle.addEventListener('click', () => {
+    if (!detailsVisible) {
+      detailsDiv.classList.add('show-details');
+      detailsVisible = true;
+      // إضافة تأثير قلوب إضافية للاحتفال
+      for(let i=0;i<8;i++) {
+        const tempHeart = document.createElement('i');
+        tempHeart.className = 'fas fa-heart';
+        tempHeart.style.position = 'fixed';
+        tempHeart.style.left = (Math.random() * 80 + 10) + '%';
+        tempHeart.style.top = (Math.random() * 70 + 15) + '%';
+        tempHeart.style.color = '#f07454';
+        tempHeart.style.fontSize = '20px';
+        tempHeart.style.zIndex = '9999';
+        tempHeart.style.pointerEvents = 'none';
+        tempHeart.style.transition = 'all 0.8s';
+        document.body.appendChild(tempHeart);
+        setTimeout(() => { tempHeart.style.transform = 'translateY(-80px) rotate(20deg)'; tempHeart.style.opacity = '0'; }, 10);
+        setTimeout(() => tempHeart.remove(), 800);
+      }
+    } else {
+      detailsDiv.classList.remove('show-details');
+      detailsVisible = false;
+    }
+  });
+
+  // إدارة الأقسام الإضافية (المساهمة، التواصل، المكان)
+  const supportBtn = document.getElementById('showSupportBtn');
+  const contactBtn = document.getElementById('showContactBtn');
+  const locationBtn = document.getElementById('showLocationBtn');
+  const supportSec = document.getElementById('supportSection');
+  const contactSec = document.getElementById('contactSection');
+  const locationSec = document.getElementById('locationSection');
+
+  function hideAllSections() {
+    supportSec.classList.remove('visible-section');
+    supportSec.classList.add('hidden-section');
+    contactSec.classList.remove('visible-section');
+    contactSec.classList.add('hidden-section');
+    locationSec.classList.remove('visible-section');
+    locationSec.classList.add('hidden-section');
+  }
+  function showSection(section) {
+    hideAllSections();
+    section.classList.remove('hidden-section');
+    section.classList.add('visible-section');
+    // تأثير خفقان للقلوب العلوية
+    const hearts = document.querySelectorAll('.header-hearts i');
+    hearts.forEach(h => { h.style.transform = 'scale(1.2)'; setTimeout(() => h.style.transform = '', 250); });
+  }
+
+  supportBtn.addEventListener('click', (e) => { e.preventDefault(); showSection(supportSec); });
+  contactBtn.addEventListener('click', (e) => { e.preventDefault(); showSection(contactSec); });
+  locationBtn.addEventListener('click', (e) => { e.preventDefault(); showSection(locationSec); });
+
+  // نسخ أرقام الحسابات
+  const copyButtons = document.querySelectorAll('.copy-btn');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const textToCopy = btn.getAttribute('data-copy');
+      if(textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalText = btn.innerText;
+          btn.innerText = 'تم النسخ ✓';
+          setTimeout(() => { btn.innerText = originalText; }, 1200);
+          for(let i=0;i<5;i++) {
+            const tempHeart = document.createElement('i');
+            tempHeart.className = 'fas fa-heart';
+            tempHeart.style.position = 'fixed';
+            tempHeart.style.left = (Math.random() * 80 + 10) + '%';
+            tempHeart.style.top = (Math.random() * 70 + 15) + '%';
+            tempHeart.style.color = '#f08c70';
+            tempHeart.style.fontSize = '18px';
+            tempHeart.style.zIndex = '9999';
+            tempHeart.style.pointerEvents = 'none';
+            tempHeart.style.transition = 'all 0.8s';
+            document.body.appendChild(tempHeart);
+            setTimeout(() => { tempHeart.style.transform = 'translateY(-100px) rotate(15deg)'; tempHeart.style.opacity = '0'; }, 10);
+            setTimeout(() => tempHeart.remove(), 800);
+          }
+        }).catch(() => alert("اضغط يدوياً لنسخ الرقم: " + textToCopy));
+      }
+    });
+  });
+
+  // نقرات القلوب الرئيسية لإظهار فرح
+  const headerHearts = document.querySelectorAll('.header-hearts i');
+  headerHearts.forEach(heartIcon => {
+    heartIcon.addEventListener('click', () => {
+      alert('❤️ كل عام وأنتم بخير، زواج سعيد بإذن الله ❤️');
+      for(let i=0;i<12;i++) {
+        const flyHeart = document.createElement('i');
+        flyHeart.className = 'fas fa-heart';
+        flyHeart.style.position = 'fixed';
+        flyHeart.style.left = (Math.random() * 90 + 5) + '%';
+        flyHeart.style.top = (Math.random() * 80 + 10) + '%';
+        flyHeart.style.color = '#e67456';
+        flyHeart.style.fontSize = '24px';
+        flyHeart.style.zIndex = '9999';
+        flyHeart.style.pointerEvents = 'none';
+        flyHeart.style.transition = 'transform 1s ease, opacity 1s';
+        document.body.appendChild(flyHeart);
+        setTimeout(() => { flyHeart.style.transform = 'scale(1.8) translateY(-60px)'; flyHeart.style.opacity = '0'; }, 20);
+        setTimeout(() => flyHeart.remove(), 1000);
+      }
+    });
+  });
+
+  // بداية إخفاء جميع الأقسام وتفاصيل الدعوة تكون مخفية
+  window.addEventListener('load', () => {
+    hideAllSections();
+    detailsDiv.classList.remove('show-details');
+    detailsVisible = false;
+    // تأثير ترحيبي بسيط
+    const card = document.querySelector('.invitation-card');
+    card.style.transform = 'scale(1.01)';
+    setTimeout(() => card.style.transform = '', 400);
+  });
+</script>
+</body>
+</html>
